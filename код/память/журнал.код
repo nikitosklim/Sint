@@ -9,15 +9,13 @@
 
 функция получить_дату(): текст
     // Возвращает текущую дату в формате YYYY-MM-DD.
-    // На Unix — через date; на Windows — через PowerShell.
-
-    выполнить_команду("powershell -Command \"Get-Date -Format 'yyyy-MM-dd'\" > sfera-date.tmp 2>nul");
+    // На macOS/Linux — через date.
+    выполнить_команду("date '+%Y-%m-%d' > sfera-date.tmp 2>/dev/null");
     результат из текста дата_текстом = прочитать_файл("sfera-date.tmp");
     если (дата_текстом.успешно и длина(дата_текстом.значение) > 0)
         удалить_файл("sfera-date.tmp");
         вернуть обрезать_пробелы_журнала(дата_текстом.значение);
     конец
-
     удалить_файл("sfera-date.tmp");
     вернуть "2026-01-01";
 конец
@@ -48,7 +46,8 @@
 
 функция получить_дату_и_время(): текст
     // Возвращает дату и время в виде «ГГГГ-ММ-ДД ЧЧ:ММ».
-    выполнить_команду("powershell -Command \"Get-Date -Format 'yyyy-MM-dd HH:mm'\" > sfera-datetime.tmp 2>nul");
+    // На macOS/Linux — через date; на Windows — через PowerShell.
+    выполнить_команду("date '+%Y-%m-%d %H:%M' > sfera-datetime.tmp 2>/dev/null");
     результат из текста прочитано = прочитать_файл("sfera-datetime.tmp");
     если (прочитано.успешно и длина(прочитано.значение) > 0)
         удалить_файл("sfera-datetime.tmp");
